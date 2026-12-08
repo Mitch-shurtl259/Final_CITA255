@@ -34,7 +34,7 @@ public partial class Green : ContentPage
 
         {
 
-            ErrorLabel.Text = "Please enter valid numbers in all fields.";
+            ErrorLabel.Text = "Please enter valid data in all fields.";
 
             return;
 
@@ -50,6 +50,17 @@ public partial class Green : ContentPage
             return;
 
         }
+        if (string.IsNullOrWhiteSpace(OpponentEntry.Text))
+        {
+            ErrorLabel.Text = "Opponent field cannot be empty.";
+            return;
+        }
+        if (OpponentEntry.Text.Length > 20)
+        {
+            ErrorLabel.Text = "Opponent name is too long. Please enter a shorter name.";
+            return;
+        }
+
 
 
 
