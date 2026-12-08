@@ -19,7 +19,7 @@
         <Border Grid.Row="1" Stroke="LightGray" StrokeThickness="1" Padding="4">
 
 
-            <CollectionView ItemsSource="{Binding Games}">
+            <CollectionView ItemsSource="{x:Static local:newList.userList}">
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>

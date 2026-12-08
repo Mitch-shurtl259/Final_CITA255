@@ -8,22 +8,23 @@ public partial class Green : ContentPage
         InitializeComponent();
         BindingContext = this;
     }
-    public ObservableCollection<StatSheet> Games { get; } = new ObservableCollection<StatSheet>();
     int next = 0;
     private void UpdateCountLabel()
     {
-        GameCountLabel.Text = Games.Count.ToString();
+        GameCountLabel.Text = newList.userList.Count.ToString();
     }
     private void OnRemoveClicked(object sender, EventArgs e)
     {
-        if (Games.Count > 0)
-            Games.RemoveAt(Games.Count - 1);
+        if (newList.userList.Count > 0)
+            newList.userList.RemoveAt(newList.userList.Count - 1);
 
         UpdateCountLabel();
+
+        newList.RemoveLast();
     }
 
 
-    private void OnSaveClicked(object sender, EventArgs e)
+    private async void OnSaveClicked(object sender, EventArgs e)
     {
         if (!int.TryParse(PointsEntry.Text, out int points) ||
 
@@ -52,20 +53,6 @@ public partial class Green : ContentPage
 
 
 
-        newList.userList.Add(new StatSheet
-
-        {
-
-            PlayerName = "Draymond Green",
-
-            Points = points,
-
-            Assists = assists,
-
-            Rebounds = rebounds
-
-        });
-
         StatSheet q = new StatSheet
         {
             PlayerName = "Draymond Green",
@@ -74,13 +61,10 @@ public partial class Green : ContentPage
             Assists = int.Parse(AssistsEntry.Text),
             Rebounds = int.Parse(ReboundsEntry.Text)
         };
-        Games.Add(q);
+        newList.userList.Add(q);
         next++;
 
         ErrorLabel.IsVisible = false;
-
-
-
 
         PointsEntry.Text = "";
 
@@ -90,7 +74,7 @@ public partial class Green : ContentPage
 
         OpponentEntry.Text = "";
 
-        DisplayAlertAsync("Success", "Draymond Green's stats have been added.", "OK");
+        newList.Save();
 
 
     }
