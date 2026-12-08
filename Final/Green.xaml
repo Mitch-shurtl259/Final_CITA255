@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Final"
+             x:Class="Final.Green"
+             Title="Draymond Green Statistics">
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto,Auto,Auto,Auto,Auto" 
+ Padding="24" 
+ RowSpacing="14">
+
+        <Label Grid.Row="0" 
+      x:Name="GameCountLabel" 
+      FontSize="14" 
+      TextColor="Gray" />
+
+
+
+
+        <Border Grid.Row="1" Stroke="LightGray" StrokeThickness="1" Padding="4">
+
+
+            <CollectionView ItemsSource="{Binding Games}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <local:Stats/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <Label Text="0 Games Played." 
+                  FontSize="16" TextColor="Gray" 
+                  HorizontalOptions="Center" VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </Border>
+        <Entry x:Name="PointsEntry" 
+          Grid.Row="2" 
+          Placeholder="Enter Points" />
+        
+        <Entry x:Name="AssistsEntry" 
+         Grid.Row="3"
+          Placeholder="Enter Assists" />
+        
+        <Entry x:Name="ReboundsEntry" 
+         Grid.Row="4"
+         Placeholder="Enter Rebounds" />
+
+        <Entry x:Name="OpponentEntry"
+         Grid.Row="5"
+         Placeholder="Enter Opponent"/>
+        
+        <Label x:Name="ErrorLabel" 
+        Grid.Row="6"/>
+        
+
+
+
+        <Button Grid.Row="7" 
+       Text="Save Statistics" 
+       Clicked="OnSaveClicked"/>
+       
+        <Button Grid.Row="8" 
+        Text="Remove Statistics" 
+        Clicked="OnRemoveClicked"/>
+
+    </Grid>
+</ContentPage>

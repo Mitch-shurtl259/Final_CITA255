@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Final.Stats">
+    <Grid RowDefinitions="*,Auto">
+
+        <Label Grid.Row="0" Text="{Binding PlayerName, StringFormat='PlayerName: {}'}" FontSize="18" Padding="4,5" />
+        <Label Grid.Row="0" Text="{Binding Opponent, StringFormat='VS:{}'}" FontSize="18" Padding="4,5" HorizontalOptions="Center"/>
+        <Label Grid.Row="1" Text="{Binding Points, StringFormat='Points: {0}'}" FontSize="16" />
+        <Label Grid.Row="1" Text="{Binding Rebounds, StringFormat='Rebounds: {0}'}" FontSize="16"   HorizontalOptions="End" />
+        <Label Grid.Row="1" Text="{Binding Assists, StringFormat='Assists: {0}'}" FontSize="16"  HorizontalOptions="Center"/>
+    </Grid>
+</ContentView>
